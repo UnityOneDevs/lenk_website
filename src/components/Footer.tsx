@@ -67,11 +67,10 @@ export default function LenkFooter() {
               </a>
             </div>
             <div>
-              <a
-                href='tel:+91'
+              <div
                 className='hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded transition-colors duration-200'
               >
-                +91
+                suweb@lenksolutions.com
               </a>
             </div>
           </div>
