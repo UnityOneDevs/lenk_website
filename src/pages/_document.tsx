@@ -35,6 +35,13 @@ export default function Document() {
         <meta name='twitter:image' content='/logo.svg' />
         <link rel='canonical' href='https://lenksolutions.com/' />
         <meta name='theme-color' content='#000000' />
+        <script
+          type='text/javascript'
+          id='hs-script-loader'
+          async
+          defer
+          src='//js-na2.hs-scripts.com/246953889.js'
+        />
       </Head>
       <body className='antialiased'>
         <Main />
