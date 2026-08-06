@@ -39,15 +39,13 @@ export default function AboutLampHero() {
 
       <div className='relative max-w-6xl mx-auto px-4 py-24 sm:py-28 lg:py-36'>
         <h1 className='text-4xl sm:text-5xl md:text-6xl font-thin text-neutral-800 tracking-tight'>
-          It’s not{' '}
-          <em className='not-italic font-light text-neutral-400'>‘About Us’</em>
-          . It’s bigger..
+          Why contractors choose{' '}
+          <em className='not-italic font-light text-neutral-400'>LENK</em>
           <span className='align-baseline ml-2 inline-block w-[2px] h-[0.9em] bg-neutral-400 translate-y-[2px] cursor-blink' />
         </h1>
 
         <p className='mt-8 text-lg sm:text-xl font-semibold text-neutral-900 max-w-3xl'>
-          We’ll skip the team photos. Here’s what keeps us building: clarity,
-          craft, and shipping things that work in the real world.
+          We do not send generalist labor. We supply workers who are vetted for trade needs, reliability, and on-site readiness.
         </p>
 
         {/* value bullets (optional, helpful on mobile) */}
@@ -55,26 +53,22 @@ export default function AboutLampHero() {
           <li className='flex items-start gap-3'>
             <span className='mt-1 inline-block size-2 rounded-full bg-purple-500' />
             <div>
-              <div className='font-medium text-neutral-900'>Clarity first</div>
-              <div>Understand the problem before touching the stack.</div>
+              <div className='font-medium text-neutral-900'>Trade-specific matching</div>
+              <div>We match the right worker to the trade, scope, and pace of the job.</div>
             </div>
           </li>
           <li className='flex items-start gap-3'>
             <span className='mt-1 inline-block size-2 rounded-full bg-purple-500' />
             <div>
-              <div className='font-medium text-neutral-900'>
-                Craft with intent
-              </div>
-              <div>Interfaces that feel right. Systems that scale.</div>
+              <div className='font-medium text-neutral-900'>Operations-led approach</div>
+              <div>We work with project teams, not just HR, so communication stays clear and fast.</div>
             </div>
           </li>
           <li className='flex items-start gap-3'>
             <span className='mt-1 inline-block size-2 rounded-full bg-purple-500' />
             <div>
-              <div className='font-medium text-neutral-900'>
-                Outcomes over hype
-              </div>
-              <div>Less ceremony, more shipping. Measure, improve, repeat.</div>
+              <div className='font-medium text-neutral-900'>Performance-based placement</div>
+              <div>If it does not work out, we replace it quickly and keep your project moving.</div>
             </div>
           </li>
         </ul>

@@ -33,11 +33,11 @@ export interface ContactSubmission extends ContactFormData {
 }
 
 export const services = [
-  'Web Development',
-  'Mobile App Development',
-  'UI/UX Design',
-  'DevOps & Infrastructure',
-  'Consulting',
+  'Civil Construction',
+  'Industrial Trades',
+  'Energy & Utilities',
+  'Mining / Oil & Gas',
+  'General Labor',
   'Other',
 ] as const
 

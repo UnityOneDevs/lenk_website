@@ -9,88 +9,46 @@ import React, { useEffect, useRef, useState } from 'react'
 
 const industries = [
   {
-    title: 'Fintech',
+    title: 'Construction & Civil Infrastructure',
     blurb:
-      'From faster payments to fraud-fighting systems, we build trust into every transaction.',
-    img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Digital banking and fintech interface',
+      'Reliable crews for roads, utilities, site support, and infrastructure delivery.',
+    img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1400&auto=format&fit=crop',
+    alt: 'Construction crew at a civil infrastructure site',
   },
   {
-    title: 'Energy',
+    title: 'Energy & Industrial Trades',
     blurb:
-      'Clean code for a clean grid. We power smarter, greener ops from edge to enterprise.',
+      'Skilled labor ready for shutdowns, maintenance, and industrial project demands.',
+    img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1400&auto=format&fit=crop',
+    alt: 'Industrial energy facility and workers',
+  },
+  {
+    title: 'Resource Projects',
+    blurb:
+      'Dependable staffing support for mining, oil, gas, and remote site operations.',
+    img: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1400&auto=format&fit=crop',
+    alt: 'Resource project site with heavy equipment',
+  },
+  {
+    title: 'Mega Projects & Large Contracts',
+    blurb:
+      'Flexible workforce coverage for large-scale projects that need speed and consistency.',
+    img: 'https://images.unsplash.com/photo-1517048676731-8b1c2f0a2b0e?q=80&w=1400&auto=format&fit=crop',
+    alt: 'Large-scale construction site and workforce',
+  },
+  {
+    title: 'Transportation & Utilities',
+    blurb:
+      'Trade-qualified labor for utility builds, maintenance crews, and site operations.',
+    img: 'https://images.unsplash.com/photo-1517048676731-8b1c2f0a2b0e?q=80&w=1400&auto=format&fit=crop',
+    alt: 'Transportation and utility infrastructure work',
+  },
+  {
+    title: 'Maintenance & Shutdown Support',
+    blurb:
+      'Fast access to vetted workers when deadlines are tight and reliability matters most.',
     img: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Solar panels and renewable energy',
-  },
-  {
-    title: 'Automotive',
-    blurb:
-      'Drive fast, code faster. Intelligent in-car and factory systems that actually ship.',
-    img: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Modern car dashboard with technology',
-  },
-  {
-    title: 'Healthcare',
-    blurb:
-      "Tech that doesn't get in the way. Build for outcomes, privacy, and clinicians.",
-    img: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Medical technology and digital health',
-  },
-  {
-    title: 'Government',
-    blurb:
-      'Secure, transparent digital services at scale. No more maze—just outcomes.',
-    img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Modern government building with technology',
-  },
-  {
-    title: 'Education',
-    blurb:
-      'Learning platforms that work in real classrooms—measurable results, elegant UX.',
-    img: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Students using digital learning tools',
-  },
-  {
-    title: 'Retail',
-    blurb:
-      'From checkout flows to inventory, we design and build retail that converts.',
-    img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Modern retail checkout and shopping experience',
-  },
-  {
-    title: 'Real Estate',
-    blurb:
-      'Listings, CRM, and transactions—all stitched with clear, performant UX.',
-    img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Modern real estate office with technology',
-  },
-  {
-    title: 'Hospitality',
-    blurb:
-      'Delightful guest journeys—from booking to stay—reliable, smooth, and branded.',
-    img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Luxury hotel lobby and digital check-in',
-  },
-  {
-    title: 'Media & Entertainment',
-    blurb:
-      'Tools for creators and fans. Crisp content flows with rock-solid infra.',
-    img: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Professional video production and streaming setup',
-  },
-  {
-    title: 'Logistics',
-    blurb:
-      'We track, route, and automate with pixel-perfect visibility across the chain.',
-    img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Modern warehouse with automation and tracking systems',
-  },
-  {
-    title: 'Lifestyle',
-    blurb:
-      'From wellness apps to smart home systems—design that blends into life.',
-    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1400&auto=format&fit=crop',
-    alt: 'Smart home technology and lifestyle apps',
+    alt: 'Maintenance crew working on industrial equipment',
   },
 ]
 
@@ -128,12 +86,11 @@ export default function IndustriesSection() {
           }`}
         >
           <h2 className='text-2xl md:text-4xl font-thin text-neutral-400'>
-            Built for Every Industry.
-            <br className='hidden sm:block' /> Trusted Across All.
+            Built for Infrastructure Work.
+            <br className='hidden sm:block' /> Trusted Across High-Pressure Projects.
           </h2>
           <p className='mt-6 text-base md:text-xl font-bold text-neutral-900 max-w-3xl mx-auto'>
-            We don’t just serve industries. We shape them. With code, craft, and
-            credibility, we turn complex needs into seamless digital realities.
+            We support contractors across civil, industrial, and resource-heavy environments where dependable labor directly affects delivery.
           </p>
         </div>
 

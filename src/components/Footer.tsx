@@ -67,7 +67,8 @@ export default function LenkFooter() {
               </a>
             </div>
             <div>
-              <div
+              <a
+                href='mailto:suweb@lenksolutions.com'
                 className='hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded transition-colors duration-200'
               >
                 suweb@lenksolutions.com

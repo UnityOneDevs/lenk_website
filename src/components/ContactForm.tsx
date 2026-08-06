@@ -82,12 +82,10 @@ const ContactForm = () => {
       <div className='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='text-center mb-12'>
           <h2 className='text-4xl md:text-5xl font-bold text-gray-900 mb-6'>
-            Get In Touch
+            Need Workers Now?
           </h2>
           <p className='text-xl text-gray-600 max-w-2xl mx-auto'>
-            Ready to start your project? Let&apos;s discuss how we can help
-            bring your vision to life with robust infrastructure and precision
-            engineering.
+            Get reliable skilled workers for your next project. We offer a 24-hour replacement guarantee for placements that do not work out.
           </p>
         </div>
 
@@ -192,7 +190,7 @@ const ContactForm = () => {
               {/* Services */}
               <div className='md:col-span-2'>
                 <label className='block text-sm font-semibold text-gray-900 mb-3'>
-                  Services Needed *
+                  What trades do you need? *
                 </label>
                 <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
                   {services.map((service) => (
@@ -258,7 +256,7 @@ const ContactForm = () => {
                       ? 'border-red-500 focus:border-red-500'
                       : 'border-gray-200 focus:border-black'
                   }`}
-                  placeholder='Tell us about your project, goals, and any specific requirements...'
+                  placeholder='Tell us about the trade, location, timeline, and number of workers you need...'
                 />
                 {errors.message && (
                   <p className='mt-1 text-sm text-red-500'>
@@ -325,7 +323,7 @@ const ContactForm = () => {
               Call Us
             </a> */}
             <a
-              href='https://mail.google.com/mail/?view=cm&fs=1&to=contact@lenksolutions.com&su=Project%20Inquiry&body=Hello%2C%0A%0AI%20am%20interested%20in%20discussing%20a%20project%20with%20your%20team.%0A%0AProject%20Details%3A%0A-%0A%0AExpected%20Timeline%3A%0A-%0A%0ABudget%3A%0A-%0A%0AThank%20you%21'
+              href='https://mail.google.com/mail/?view=cm&fs=1&to=contact@lenksolutions.com&su=Staffing%20Inquiry&body=Hello%2C%0A%0AI%20am%20looking%20for%20reliable%20workers%20for%20a%20project.%0A%0ATrade%20Needed%3A%0A-%0A%0ALocation%3A%0A-%0A%0ATimeline%3A%0A-%0A%0AThank%20you%21'
               target='_blank'
               rel='noopener noreferrer'
               className='inline-flex items-center gap-2 bg-gray-100 text-gray-900 px-6 py-3 rounded-full hover:bg-gray-200 transition-all duration-300 font-medium'

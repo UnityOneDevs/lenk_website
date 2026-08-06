@@ -6,10 +6,10 @@ const HeroSection = () => {
   const [isAnimating, setIsAnimating] = useState(false)
 
   const tickerTexts = [
-    "you don't control?",
-    "that doesn't let you leave?",
-    "that doesn't let you leave?",
-    "your team doesn't understand?",
+    'workers who show up on time',
+    '24-hour replacement guarantee',
+    'pre-vetted for your trade',
+    'no-show risk eliminated',
   ]
 
   useEffect(() => {
@@ -50,8 +50,8 @@ const HeroSection = () => {
       <div className='w-11/12 max-w-3xl mx-auto px-4 text-center z-20'>
         {/* Thin intro line: Inter 100, 42/58 at md+ */}
         <p className='text-[28px] leading-[40px] md:text-[42px] font-extralight md:leading-[58px] text-neutral-600'>
-          Will your future stand on the <br className='hidden sm:block' />
-          foundation of robust infrastructure
+          Reliable blue-collar workers.<br className='hidden sm:block' />
+          No-show guarantee.
         </p>
 
         {/* Animated ticker headline */}
@@ -69,12 +69,11 @@ const HeroSection = () => {
 
         {/* Supporting copy */}
         <p className='mt-4 max-w-2xl mx-auto text-base md:text-lg text-neutral-700'>
-          Half-baked tech? Not our style. We serve precision, performance, and a
-          damn good design
+          We connect infrastructure contractors with pre-vetted skilled workers who show up on time, sober, and ready to work.
         </p>
 
         {/* CTA with subtle purple glow */}
-        <div className='mt-8'>
+        <div className='mt-8 flex flex-col sm:flex-row items-center justify-center gap-3'>
           <a
             href='#contact'
             className='inline-flex items-center justify-center rounded-full px-6 py-3 bg-black text-white font-semibold
@@ -82,7 +81,13 @@ const HeroSection = () => {
                        hover:outline-purple-500/60 hover:shadow-[0_0_32px_0_rgba(168,85,247,0.45)]
                        transition-all'
           >
-            Let&apos;s get moving!
+            Get Reliable Workers
+          </a>
+          <a
+            href='#services'
+            className='inline-flex items-center justify-center rounded-full px-6 py-3 border border-neutral-300 text-neutral-700 font-semibold hover:border-neutral-400 hover:bg-neutral-50 transition-all'
+          >
+            See How It Works
           </a>
         </div>
       </div>

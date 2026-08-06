@@ -8,44 +8,34 @@ import React, { useEffect, useState } from 'react'
 
 const services = [
   {
-    title: 'Design',
+    title: 'Pre-vetted workers',
     description:
-      'Crafting intuitive, emotionally-driven interfaces. We blend aesthetics with strategy to design digital experiences that speak to your users and support business goals.',
+      'We match your project with skilled labor that is screened for trade fit, reliability, and readiness to work on site.',
   },
   {
-    title: 'Branding & Strategy',
+    title: '24-hour replacement',
     description:
-      'Distinctive identity with meaningful direction. We craft visual identities and strategic roadmaps that align design, messaging, and long-term business goals.',
+      'If a placement does not work out, we replace it quickly so your schedule stays intact and your crew stays productive.',
   },
   {
-    title: 'Product Engineering',
+    title: 'Trade-specific staffing',
     description:
-      'Robust architecture meets seamless functionality. Scalable and reliable products with a focus on precision, speed, and future proofing.',
+      'From civil crews to industrial trades, we place workers who understand the scope, safety, and pace of the job.',
   },
   {
-    title: 'Data & Machine Learning',
+    title: 'Project-based or ongoing',
     description:
-      'Unlock insights, automate decisions, drive growth. We build ML models, train data pipelines, and deliver intelligent systems that empower data-driven transformation.',
+      'Whether you need short-term support or dependable ongoing labor, we adapt to the duration and demands of the project.',
   },
   {
-    title: 'Optimisation',
+    title: 'No-show protection',
     description:
-      'Boost performance, reduce friction, increase ROI. We audit your systems, fine-tune processes, and eliminate inefficiencies across design, code, and cloud.',
+      'We focus on dependable placement, not just filling seats, so you are not left chasing unreliable labor at the last minute.',
   },
   {
-    title: 'Application Development',
+    title: 'Operations-led support',
     description:
-      'From MVP to enterprise-grade software. We build responsive, secure, and scalable applications tailored to your product vision and market demands.',
-  },
-  {
-    title: 'Cloud Services',
-    description:
-      'Flexible, secure, and scalable cloud solutions. Our cloud team architects and manages systems that support scale, uptime, and future-readiness across infrastructures.',
-  },
-  {
-    title: 'DevOps & QA',
-    description:
-      'Smooth deployment and rock-solid stability. We automate delivery pipelines, monitor systems, and test thoroughly to ensure your product performs under pressure.',
+      'We speak the language of contractors and project managers, not HR, so communication stays practical and fast.',
   },
 ]
 
@@ -180,10 +170,10 @@ export default function ServicesSection() {
             }`}
           >
             <h2 className='font-inter font-[100] lowercase text-[clamp(34px,6vw,72px)] leading-[1.15] tracking-[0.015em] text-neutral-800'>
-              built to design.
+              built for the job.
             </h2>
             <h2 className='font-inter font-[100] lowercase text-[clamp(34px,6vw,72px)] leading-[1.15] tracking-[0.015em] text-neutral-800 mt-1'>
-              engineered to scale.
+              delivered without drama.
             </h2>
           </div>
 
@@ -194,8 +184,7 @@ export default function ServicesSection() {
                 : 'translate-y-8 opacity-0'
             }`}
           >
-            From branding to backend, we craft powerful digital ecosystems that
-            think, feel, and perform.
+            We connect infrastructure contractors with dependable blue-collar workers who show up ready, stay productive, and keep projects moving.
           </p>
         </div>
 
