@@ -57,11 +57,10 @@ const HeroSection = () => {
         {/* Animated ticker headline */}
         <div className='mt-4 h-[6rem] md:h-[8rem] relative overflow-hidden'>
           <h1
-            className={`absolute inset-0 text-4xl md:text-6xl font-extrabold tracking-tight text-black transition-all duration-500 ease-in-out flex items-center justify-center ${
-              isAnimating
+            className={`absolute inset-0 text-4xl md:text-6xl font-extrabold tracking-tight text-black transition-all duration-500 ease-in-out flex items-center justify-center ${isAnimating
                 ? 'transform translate-y-full opacity-0'
                 : 'transform translate-y-0 opacity-100'
-            }`}
+              }`}
           >
             {tickerTexts[currentTextIndex]}
           </h1>

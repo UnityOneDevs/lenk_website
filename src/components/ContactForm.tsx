@@ -104,11 +104,10 @@ const ContactForm = () => {
                   {...register('name')}
                   type='text'
                   id='name'
-                  className={`w-full px-4 py-3 rounded-lg border-2 transition-all duration-300 focus:outline-none focus:ring-0 text-gray-900 placeholder-gray-500 ${
-                    errors.name
+                  className={`w-full px-4 py-3 rounded-lg border-2 transition-all duration-300 focus:outline-none focus:ring-0 text-gray-900 placeholder-gray-500 ${errors.name
                       ? 'border-red-500 focus:border-red-500'
                       : 'border-gray-200 focus:border-black'
-                  }`}
+                    }`}
                   placeholder='John Doe'
                 />
                 {errors.name && (
@@ -130,11 +129,10 @@ const ContactForm = () => {
                   {...register('email')}
                   type='email'
                   id='email'
-                  className={`w-full px-4 py-3 rounded-lg border-2 transition-all duration-300 focus:outline-none focus:ring-0 text-gray-900 placeholder-gray-500 ${
-                    errors.email
+                  className={`w-full px-4 py-3 rounded-lg border-2 transition-all duration-300 focus:outline-none focus:ring-0 text-gray-900 placeholder-gray-500 ${errors.email
                       ? 'border-red-500 focus:border-red-500'
                       : 'border-gray-200 focus:border-black'
-                  }`}
+                    }`}
                   placeholder='john@company.com'
                 />
                 {errors.email && (
@@ -156,11 +154,10 @@ const ContactForm = () => {
                   {...register('phone')}
                   type='tel'
                   id='phone'
-                  className={`w-full px-4 py-3 rounded-lg border-2 transition-all duration-300 focus:outline-none focus:ring-0 text-gray-900 placeholder-gray-500 ${
-                    errors.phone
+                  className={`w-full px-4 py-3 rounded-lg border-2 transition-all duration-300 focus:outline-none focus:ring-0 text-gray-900 placeholder-gray-500 ${errors.phone
                       ? 'border-red-500 focus:border-red-500'
                       : 'border-gray-200 focus:border-black'
-                  }`}
+                    }`}
                   placeholder='+1 (555) 123-4567 or +91 98765 43210'
                 />
                 {errors.phone && (
@@ -251,11 +248,10 @@ const ContactForm = () => {
                   {...register('message')}
                   id='message'
                   rows={5}
-                  className={`w-full px-4 py-3 rounded-lg border-2 transition-all duration-300 focus:outline-none focus:ring-0 resize-none text-gray-900 placeholder-gray-500 ${
-                    errors.message
+                  className={`w-full px-4 py-3 rounded-lg border-2 transition-all duration-300 focus:outline-none focus:ring-0 resize-none text-gray-900 placeholder-gray-500 ${errors.message
                       ? 'border-red-500 focus:border-red-500'
                       : 'border-gray-200 focus:border-black'
-                  }`}
+                    }`}
                   placeholder='Tell us about the trade, location, timeline, and number of workers you need...'
                 />
                 {errors.message && (
@@ -271,9 +267,8 @@ const ContactForm = () => {
               <button
                 type='submit'
                 disabled={isSubmitting}
-                className={`bg-black text-white px-8 py-4 rounded-full transition-all duration-300 font-semibold text-lg shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-lg ${
-                  isSubmitting ? 'animate-pulse' : ''
-                }`}
+                className={`bg-black text-white px-8 py-4 rounded-full transition-all duration-300 font-semibold text-lg shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-lg ${isSubmitting ? 'animate-pulse' : ''
+                  }`}
               >
                 {isSubmitting ? (
                   <div className='flex items-center gap-2'>

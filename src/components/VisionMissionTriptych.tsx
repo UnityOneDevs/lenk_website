@@ -57,9 +57,8 @@ export default function VisionMissionTriptych() {
         {/* Header */}
         <div
           ref={headRef}
-          className={`mb-10 md:mb-14 transition-all duration-700 ${
-            headIn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-          }`}
+          className={`mb-10 md:mb-14 transition-all duration-700 ${headIn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+            }`}
         >
           <h2 className='text-center text-2xl md:text-4xl font-thin text-neutral-400'>
             Why contractors rely on LENK
@@ -85,9 +84,8 @@ function TriptychCard({ block, index }: { block: Block; index: number }) {
   return (
     <article
       ref={ref}
-      className={`group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white p-6 md:p-7 transition-all duration-700 ${
-        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-      }`}
+      className={`group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white p-6 md:p-7 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}
       style={{ transitionDelay: `${index * 80}ms` }}
     >
       {/* spotlight (Aceternity-style) */}

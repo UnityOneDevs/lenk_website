@@ -81,9 +81,8 @@ export default function IndustriesSection() {
         {/* Headline */}
         <div
           ref={headRef}
-          className={`text-center transition-all duration-700 ${
-            headIn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-          }`}
+          className={`text-center transition-all duration-700 ${headIn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+            }`}
         >
           <h2 className='text-2xl md:text-4xl font-thin text-neutral-400'>
             Built for Infrastructure Work.
@@ -116,9 +115,8 @@ function IndustryCard({
   return (
     <div
       ref={ref}
-      className={`group relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 p-5 md:p-6 flex flex-col h-full transition-all duration-700 ${
-        inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-      }`}
+      className={`group relative overflow-hidden rounded-2xl bg-neutral-900 border border-neutral-800 p-5 md:p-6 flex flex-col h-full transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+        }`}
       style={{ transitionDelay: `${index * 50}ms` }}
     >
       {/* Text */}

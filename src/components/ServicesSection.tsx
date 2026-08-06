@@ -163,11 +163,10 @@ export default function ServicesSection() {
         {/* Headings */}
         <div className='text-left mb-20'>
           <div
-            className={`transition-all duration-1200 ease-out transform ${
-              isVisible
+            className={`transition-all duration-1200 ease-out transform ${isVisible
                 ? 'translate-y-0 opacity-100'
                 : 'translate-y-8 opacity-0'
-            }`}
+              }`}
           >
             <h2 className='font-inter font-[100] lowercase text-[clamp(34px,6vw,72px)] leading-[1.15] tracking-[0.015em] text-neutral-800'>
               built for the job.
@@ -178,11 +177,10 @@ export default function ServicesSection() {
           </div>
 
           <p
-            className={`max-w-4xl text-xl md:text-2xl lg:text-3xl font-light text-neutral-600 leading-relaxed transition-all duration-1200 ease-out delay-500 transform ${
-              isVisible
+            className={`max-w-4xl text-xl md:text-2xl lg:text-3xl font-light text-neutral-600 leading-relaxed transition-all duration-1200 ease-out delay-500 transform ${isVisible
                 ? 'translate-y-0 opacity-100'
                 : 'translate-y-8 opacity-0'
-            }`}
+              }`}
           >
             We connect infrastructure contractors with dependable blue-collar workers who show up ready, stay productive, and keep projects moving.
           </p>
@@ -207,20 +205,18 @@ export default function ServicesSection() {
               {services.map((service, index) => (
                 <div
                   key={service.title}
-                  className={`${
-                    cardsPerView === 1
+                  className={`${cardsPerView === 1
                       ? 'w-full'
                       : cardsPerView === 2
-                      ? 'w-1/2'
-                      : 'w-1/4'
-                  } flex-shrink-0 px-2 md:px-4`}
+                        ? 'w-1/2'
+                        : 'w-1/4'
+                    } flex-shrink-0 px-2 md:px-4`}
                 >
                   <div
-                    className={`group bg-white/90 backdrop-blur-md border border-neutral-200/40 rounded-[28px] p-6 md:p-8 lg:p-10 h-full transition-all duration-800 ease-out transform hover:bg-white/95 hover:border-neutral-300/60 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1),0_10px_20px_-5px_rgba(0,0,0,0.04)] hover:-translate-y-1 ${
-                      isVisible
+                    className={`group bg-white/90 backdrop-blur-md border border-neutral-200/40 rounded-[28px] p-6 md:p-8 lg:p-10 h-full transition-all duration-800 ease-out transform hover:bg-white/95 hover:border-neutral-300/60 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1),0_10px_20px_-5px_rgba(0,0,0,0.04)] hover:-translate-y-1 ${isVisible
                         ? 'translate-y-0 opacity-100'
                         : 'translate-y-12 opacity-0'
-                    }`}
+                      }`}
                     style={{ transitionDelay: `${400 + index * 100}ms` }}
                   >
                     <div className='flex items-start gap-4 md:gap-5'>
@@ -299,11 +295,10 @@ export default function ServicesSection() {
                 setTimeout(() => setIsPaused(false), 3000)
               }}
               aria-label={`Go to position ${i + 1}`}
-              className={`h-2.5 rounded-full transition-all duration-300 hover:scale-110 ${
-                i === currentIndex
+              className={`h-2.5 rounded-full transition-all duration-300 hover:scale-110 ${i === currentIndex
                   ? 'bg-black w-8 shadow-sm'
                   : 'bg-neutral-200/60 w-2 hover:bg-neutral-300/80'
-              }`}
+                }`}
             />
           ))}
         </div>
