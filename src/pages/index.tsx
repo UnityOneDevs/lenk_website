@@ -1,37 +1,27 @@
-import AboutLampHero from '../components/AboutLampHero'
-import HeroSection from '../components/HeroSection'
-import VisionMissionTriptych from '../components/VisionMissionTriptych'
-import IndustriesSection from '../components/IndustriesSection'
-import ProcessTimeline from '../components/ProcessTimeline'
-import ServicesSection from '../components/ServicesSection'
-import ContactForm from '../components/ContactForm'
+import Head from 'next/head'
+import About from '../components/sections/About'
+import Contact from '../components/sections/Contact'
+import Founders from '../components/sections/Founders'
+import Hero from '../components/sections/Hero'
+import HowItWorks from '../components/sections/HowItWorks'
+import ProofLedger from '../components/sections/ProofLedger'
+import Services from '../components/sections/Services'
+import Work from '../components/sections/Work'
 
 export default function Home() {
   return (
-    <div className='bg-white'>
-      <div className='overflow-x-hidden'>
-        <div id='hero'>
-          <HeroSection />
-        </div>
-      </div>
-      <div id='services'>
-        <ServicesSection />
-      </div>
-      <div id='process'>
-        <ProcessTimeline />
-      </div>
-      <div id='industries'>
-        <IndustriesSection />
-      </div>
-      <div id='about'>
-        <AboutLampHero />
-      </div>
-      <div id='vision'>
-        <VisionMissionTriptych />
-      </div>
-      <div id='contact' className='py-20'>
-        <ContactForm />
-      </div>
-    </div>
+    <>
+      <Head>
+        <title>LENK · White-label software studio for agencies</title>
+      </Head>
+      <Hero />
+      <ProofLedger />
+      <Services />
+      <HowItWorks />
+      <Work />
+      <Founders />
+      <About />
+      <Contact />
+    </>
   )
 }

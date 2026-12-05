@@ -1,50 +1,56 @@
 import { z } from 'zod'
 
-export const contactFormSchema = z.object({
-  name: z
-    .string()
-    .min(2, 'Name must be at least 2 characters')
-    .max(50, 'Name must be less than 50 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  phone: z
-    .string()
-    .min(7, 'Phone number must be at least 7 digits')
-    .max(20, 'Phone number must be less than 20 characters')
-    .regex(/^[\+]?[\d\s\-\(\)]+$/, 'Please enter a valid phone number'),
-  company: z
-    .string()
-    .min(2, 'Company name must be at least 2 characters')
-    .max(100, 'Company name must be less than 100 characters')
-    .optional(),
-  services: z.array(z.string()).min(1, 'Please select at least one service'),
-  message: z
-    .string()
-    .min(10, 'Message must be at least 10 characters')
-    .max(1000, 'Message must be less than 1000 characters'),
-  timeline: z.string().optional(),
-})
+export const audienceOptions = [
+  { value: 'agency', label: 'An agency' },
+  { value: 'founder', label: 'A founder or company' },
+] as const
 
-export type ContactFormData = z.infer<typeof contactFormSchema>
-
-export interface ContactSubmission extends ContactFormData {
-  _id?: string
-  createdAt: Date
-  status: 'new' | 'contacted' | 'in-progress' | 'completed'
-}
-
-export const services = [
-  'Web Development',
-  'Mobile App Development',
-  'UI/UX Design',
-  'DevOps & Infrastructure',
-  'Consulting',
-  'Other',
+export const needOptions = [
+  { value: 'build', label: 'Build something new' },
+  { value: 'audit', label: 'Audit existing software' },
+  { value: 'fix', label: 'Fix or rescue an app' },
+  { value: 'ai', label: 'AI feature' },
+  { value: 'unsure', label: 'Not sure yet' },
 ] as const
 
 export const timelineOptions = [
-  'ASAP',
-  '1-2 months',
-  '3-6 months',
-  '6+ months',
-  'Flexible',
+  { value: 'asap', label: 'As soon as possible' },
+  { value: 'month', label: 'Within a month' },
+  { value: 'quarter', label: '1 to 3 months' },
+  { value: 'flexible', label: 'Flexible' },
 ] as const
+
+export const contactFormSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, 'Please enter your name.')
+    .max(80, 'Please keep your name under 80 characters.'),
+  email: z
+    .string()
+    .trim()
+    .max(160, 'Please use a shorter email address.')
+    .email('Please enter a valid work email.'),
+  company: z.string().trim().max(120, 'Please keep this under 120 characters.').optional(),
+  audience: z.enum(['agency', 'founder'], { error: 'Please choose one.' }),
+  needs: z.array(z.enum(['build', 'audit', 'fix', 'ai', 'unsure'])).max(5),
+  brief: z
+    .string()
+    .trim()
+    .min(10, 'A sentence or two is enough, at least 10 characters.')
+    .max(4000, 'Please keep the brief under 4,000 characters, or email the rest.'),
+  timeline: z.enum(['asap', 'month', 'quarter', 'flexible']).optional(),
+})
+
+export type ContactFormInput = z.input<typeof contactFormSchema>
+export type ContactFormData = z.output<typeof contactFormSchema>
+
+export interface ContactSubmission extends ContactFormData {
+  createdAt: Date
+  status: 'new' | 'contacted' | 'in-progress' | 'completed'
+  source: 'website'
+}
+
+export type ContactApiResponse =
+  | { success: true; message: string }
+  | { success: false; message: string; fieldErrors?: Record<string, string[] | undefined> }

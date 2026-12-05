@@ -1,29 +1,391 @@
 @import 'tailwindcss';
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  LENK · precision instrument studio
+  Two worlds: ink (hero, work, contact, footer) and paper (services, how, founders, about).
+  One accent: chartreuse signal on ink, moss on paper.
+*/
+
+@theme {
+  --color-ink: oklch(0.19 0.022 170);
+  --color-ink-2: oklch(0.235 0.022 170);
+  --color-ink-3: oklch(0.27 0.022 170);
+  --color-ink-line: oklch(0.32 0.02 170);
+  --color-ink-fg: oklch(0.95 0.008 110);
+  --color-ink-muted: oklch(0.74 0.015 150);
+
+  --color-paper: oklch(0.968 0.008 95);
+  --color-paper-2: oklch(0.94 0.01 95);
+  --color-paper-3: oklch(0.915 0.012 95);
+  --color-paper-line: oklch(0.85 0.012 95);
+  --color-paper-fg: oklch(0.23 0.02 170);
+  --color-paper-muted: oklch(0.45 0.015 170);
+
+  --color-signal: oklch(0.89 0.18 122);
+  --color-signal-hi: oklch(0.93 0.15 122);
+  --color-moss: oklch(0.52 0.13 135);
+  --color-moss-deep: oklch(0.44 0.11 138);
+
+  --color-alert-ink: oklch(0.8 0.12 45);
+  --color-alert-paper: oklch(0.5 0.16 35);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- Base ---------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-ink-fg);
+    font-family: var(--font-sans);
+    font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+    line-height: 1.65;
+    font-feature-settings: 'ss01' on;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: 'Figtree', Arial, Helvetica, sans-serif;
+/* ---------- Layout primitives ---------- */
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.25rem);
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 2.4vw, 2rem);
+  }
+
+  @media (min-width: 64rem) {
+    .grid-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  .world-ink {
+    background: var(--color-ink);
+    color: var(--color-ink-fg);
+    --focus: var(--color-signal);
+    line-height: 1.7;
+  }
+
+  .world-paper {
+    background: var(--color-paper);
+    color: var(--color-paper-fg);
+    --focus: var(--color-moss);
+    color-scheme: light;
+  }
+
+  .display {
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .h2 {
+    font-weight: 720;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    font-size: clamp(2.1rem, 1.3rem + 3vw, 3.75rem);
+  }
+
+  .h3 {
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .measure {
+    max-width: 68ch;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 3rem;
+    padding: 0.75rem 1.35rem;
+    border-radius: 0.6rem;
+    font-weight: 620;
+    font-size: 1rem;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    transition:
+      background-color 220ms var(--ease-out-quint),
+      color 220ms var(--ease-out-quint),
+      border-color 220ms var(--ease-out-quint),
+      transform 220ms var(--ease-out-quint);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn[disabled],
+  .btn[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  .btn-signal {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  .btn-signal:hover {
+    background: var(--color-signal-hi);
+  }
+
+  .btn-ink {
+    background: var(--color-paper-fg);
+    color: var(--color-paper);
+  }
+
+  .btn-ink:hover {
+    background: oklch(0.31 0.03 165);
+  }
+
+  .btn-arrow {
+    display: inline-block;
+    transition: transform 260ms var(--ease-out-quint);
+  }
+
+  .btn:hover .btn-arrow,
+  .link-arrow:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+    transition: text-decoration-color 200ms var(--ease-out-quint);
+  }
+
+  .link-arrow:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Focus rings: chartreuse on ink, moss on paper */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus, var(--color-signal));
+    outline-offset: 3px;
+    border-radius: 0.35rem;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--color-signal);
+    color: var(--color-ink);
+    font-weight: 650;
+    transition: top 160ms var(--ease-out-quint);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
 
-.font-inter {
-  font-family: 'Inter', sans-serif;
+/* ---------- Reveal (one orchestrated stagger per block) ---------- */
+
+[data-reveal] .rv {
+  transition:
+    opacity 720ms var(--ease-out-quint),
+    transform 720ms var(--ease-out-quint);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js [data-reveal]:not([data-shown]) .rv {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+/* Hero load sequence: CSS only, text is never hidden behind JS */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in {
+  animation: rise 760ms var(--ease-out-quint) both;
+  animation-delay: calc(120ms + var(--i, 0) * 90ms);
+}
+
+/* ---------- Iso blocks (SVG, CSS driven) ---------- */
+
+.iso-mv {
+  transition:
+    transform 1100ms var(--ease-out-expo),
+    opacity 600ms var(--ease-out-quint);
+  transition-delay: calc(var(--d, 0) * 1ms + 150ms);
+}
+
+.js [data-reveal]:not([data-shown]) .iso-mv {
+  transform: translate(var(--tx, 0px), var(--ty, -24px));
+  opacity: 0;
+}
+
+.iso-line {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms var(--ease-out-quint);
+  transition-delay: calc(var(--d, 0) * 1ms + 700ms);
+}
+
+.js [data-reveal]:not([data-shown]) .iso-line {
+  stroke-dashoffset: 60;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0, -3px);
+  }
+}
+
+.iso-bob {
+  animation: bob 5.5s ease-in-out infinite;
+  animation-delay: calc(var(--b, 0) * -1.3s);
+}
+
+/* ---------- Work media frame ---------- */
+
+.tilt-stage {
+  perspective: 1400px;
+}
+
+.tilt {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 600ms var(--ease-out-quint);
+  will-change: transform;
+}
+
+.tilt[data-active] {
+  transition-duration: 120ms;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal]:not([data-shown]) .rv,
+  .js [data-reveal]:not([data-shown]) .iso-mv {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal]:not([data-shown]) .iso-line {
+    stroke-dashoffset: 0;
+  }
+
+  [data-reveal] .rv,
+  .iso-mv,
+  .iso-line {
+    transition: none;
+  }
+
+  .hero-in,
+  .iso-bob {
+    animation: none;
+  }
+
+  .tilt {
+    transform: none !important;
+  }
+
+  .btn,
+  .btn-arrow {
+    transition: none;
+  }
+}
+
+/* Need chips: tick shows only when checked */
+.chip-tick {
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out-quint);
+}
+
+.peer:checked + span .chip-tick {
+  opacity: 1;
 }

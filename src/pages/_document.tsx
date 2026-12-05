@@ -1,40 +1,36 @@
 import { Html, Head, Main, NextScript } from 'next/document'
 
+const DESCRIPTION =
+  "LENK builds, ships and supports apps, portals and AI features under your agency's name. Fixed quote within 24 hours of a brief. Senior-led by MD Suweb Reza."
+const TITLE = 'LENK · White-label software studio for agencies'
+
 export default function Document() {
   return (
     <Html lang='en'>
       <Head>
-        <meta
-          name='description'
-          content='Lenk is a leading digital & technology solutions company specializing in innovative web solutions, digital transformation, and cutting-edge technology services. We help businesses thrive in the digital age.'
+        {/* Marks JS as available before first paint, so reveal styles never hide content without it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
         />
-        <meta
-          name='keywords'
-          content='digital agency, web development, digital transformation, technology services, innovation, Lenk, business solutions, digital strategy, technology solutions, digital products, digital marketing, digital transformation, digital strategy, digital agency, digital solutions, digital technology, digital innovation, digital transformation, digital strategy, digital agency, digital solutions, digital technology, digital innovation'
-        />
-        <meta
-          property='og:title'
-          content='Lenk | Digital & Technology Solutions'
-        />
-        <meta
-          property='og:description'
-          content="Transform your business with Lenk's innovative digital solutions. We specialize in web development, digital transformation, and cutting-edge technology services."
-        />
-        <meta property='og:image' content='/logo.svg' />
+        <meta name='description' content={DESCRIPTION} />
+        <meta property='og:title' content={TITLE} />
+        <meta property='og:description' content={DESCRIPTION} />
+        <meta property='og:image' content='https://lenksolutions.com/og.jpg' />
+        <meta property='og:image:width' content='1200' />
+        <meta property='og:image:height' content='630' />
+        <meta property='og:image:alt' content='LENK, white-label software studio for agencies' />
         <meta property='og:url' content='https://lenksolutions.com/' />
         <meta property='og:type' content='website' />
+        <meta property='og:site_name' content='LENK' />
         <meta name='twitter:card' content='summary_large_image' />
-        <meta
-          name='twitter:title'
-          content='Lenk | Digital & Technology Solutions'
-        />
-        <meta
-          name='twitter:description'
-          content="Transform your business with Lenk's innovative digital solutions. We specialize in web development, digital transformation, and cutting-edge technology services."
-        />
-        <meta name='twitter:image' content='/logo.svg' />
+        <meta name='twitter:title' content={TITLE} />
+        <meta name='twitter:description' content={DESCRIPTION} />
+        <meta name='twitter:image' content='https://lenksolutions.com/og.jpg' />
         <link rel='canonical' href='https://lenksolutions.com/' />
-        <meta name='theme-color' content='#000000' />
+        <meta name='theme-color' content='#091712' />
+        <link rel='icon' href='/favicon.ico' sizes='any' />
         <script
           type='text/javascript'
           id='hs-script-loader'

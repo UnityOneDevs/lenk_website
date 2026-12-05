@@ -1,22 +1,40 @@
 import '@/styles/globals.css'
 import type { AppProps } from 'next/app'
-import { Figtree } from 'next/font/google'
-import Navbar from '../components/navbar'
-import LenkFooter from '../components/Footer'
+import Head from 'next/head'
+import { Schibsted_Grotesk } from 'next/font/google'
+import { useRouter } from 'next/router'
+import SiteFooter from '../components/SiteFooter'
+import SiteNav from '../components/SiteNav'
+import { useRevealObserver } from '../lib/hooks'
 
-const figtree = Figtree({
+const schibsted = Schibsted_Grotesk({
   subsets: ['latin'],
-  variable: '--font-figtree',
-  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
+  variable: '--font-schibsted',
 })
 
 export default function App({ Component, pageProps }: AppProps) {
+  const router = useRouter()
+  useRevealObserver(router.asPath)
+
   return (
-    <main className={figtree.className}>
-      <Navbar />
-      <Component {...pageProps} />
-      <LenkFooter />
-    </main>
+    <>
+      <Head>
+        <meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover' />
+      </Head>
+      <style jsx global>{`
+        :root {
+          --font-schibsted: ${schibsted.style.fontFamily};
+        }
+      `}</style>
+      <a href='#main' className='skip-link'>
+        Skip to content
+      </a>
+      <SiteNav />
+      <main id='main' tabIndex={-1} className='outline-none'>
+        <Component {...pageProps} />
+      </main>
+      <SiteFooter />
+    </>
   )
 }

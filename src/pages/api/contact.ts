@@ -1,53 +1,62 @@
-import { NextApiRequest, NextApiResponse } from 'next'
+import type { NextApiRequest, NextApiResponse } from 'next'
+import { z } from 'zod'
 import { getDatabase } from '../../lib/mongodb'
-import { contactFormSchema, ContactSubmission } from '../../types/contact'
+import {
+  contactFormSchema,
+  type ContactApiResponse,
+  type ContactSubmission,
+} from '../../types/contact'
 
 export default async function handler(
   req: NextApiRequest,
-  res: NextApiResponse
+  res: NextApiResponse<ContactApiResponse>
 ) {
   if (req.method !== 'POST') {
-    return res.status(405).json({ message: 'Method not allowed' })
+    res.setHeader('Allow', 'POST')
+    return res.status(405).json({ success: false, message: 'Method not allowed.' })
+  }
+
+  const body: unknown = req.body
+
+  // Honeypot: real people never see this field. Pretend success, store nothing.
+  if (
+    body &&
+    typeof body === 'object' &&
+    'website' in body &&
+    typeof (body as { website: unknown }).website === 'string' &&
+    (body as { website: string }).website.trim() !== ''
+  ) {
+    return res.status(200).json({ success: true, message: 'Thanks.' })
   }
 
   try {
-    // Validate the form data
-    const validatedData = contactFormSchema.parse(req.body)
-
-    // Connect to database
+    const data = contactFormSchema.parse(body)
     const db = await getDatabase()
-    const collection = db.collection<ContactSubmission>('contact')
-
-    // Create the contact submission document
-    const contactSubmission: ContactSubmission = {
-      ...validatedData,
+    const submission: ContactSubmission = {
+      ...data,
       createdAt: new Date(),
       status: 'new',
+      source: 'website',
     }
+    await db.collection<ContactSubmission>('contact').insertOne(submission)
 
-    // Insert the document
-    const result = await collection.insertOne(contactSubmission)
-
-    // Return success response
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
-      message: "Thank you for your message! We'll get back to you soon.",
-      id: result.insertedId,
+      message: "Thanks. You'll get a reply within 24 hours, usually sooner.",
     })
   } catch (error) {
-    console.error('Contact form submission error:', error)
-
-    if (error instanceof Error && error.name === 'ZodError') {
+    if (error instanceof z.ZodError) {
       return res.status(400).json({
         success: false,
-        message: 'Please check your form data and try again.',
-        errors: error,
+        message: 'Please check the highlighted fields.',
+        fieldErrors: z.flattenError(error).fieldErrors,
       })
     }
 
-    res.status(500).json({
+    console.error('Contact form submission error:', error)
+    return res.status(500).json({
       success: false,
-      message: 'Something went wrong. Please try again later.',
+      message: 'The brief could not be saved just now.',
     })
   }
 }
