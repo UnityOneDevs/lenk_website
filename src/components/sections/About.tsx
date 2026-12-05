@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
+import { IsoBox, iso } from '../iso/IsoBox'
 
 const STACK = [
   'Django',
@@ -15,21 +16,51 @@ const STACK = [
 
 const v = (i: number) => ({ '--i': i }) as CSSProperties
 
+const PS = 100
+const PLINTH = [
+  { x: -1.6, y: 0, z: -1.3, w: 3.2, h: 0.24, d: 2.6, tone: 'porcelain-paper' as const },
+  { x: -1.1, y: 0.28, z: -0.85, w: 2.2, h: 2.7, d: 1.6, tone: 'signal-soft' as const },
+]
+
+function plinthViewBox() {
+  const xs: number[] = []
+  const ys: number[] = []
+  for (const b of PLINTH)
+    for (const dx of [0, b.w])
+      for (const dy of [0, b.h])
+        for (const dz of [0, b.d]) {
+          const [px, py] = iso(b.x + dx, b.y + dy, b.z + dz, PS)
+          xs.push(px)
+          ys.push(py)
+        }
+  const minX = Math.min(...xs)
+  const minY = Math.min(...ys)
+  return `${minX - 2} ${minY - 2} ${Math.max(...xs) - minX + 4} ${Math.max(...ys) - minY + 4}`
+}
+
+function Plinth() {
+  return (
+    <svg
+      aria-hidden='true'
+      viewBox={plinthViewBox()}
+      className='absolute -inset-x-[6%] bottom-0 h-auto w-[112%]'
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      {PLINTH.map((b, i) => (
+        <IsoBox key={i} {...b} scale={PS} strokeWidth={1.5} />
+      ))}
+    </svg>
+  )
+}
+
 export default function About() {
   return (
     <section id='about' aria-labelledby='about-title' className='world-paper'>
-      <div className='wrap pb-[clamp(5rem,10vw,9rem)]'>
+      <div className='wrap pb-[clamp(3rem,6vw,5.5rem)]'>
         <div className='grid-12 items-end gap-y-10 rounded-2xl bg-paper-2 px-[clamp(1.25rem,4vw,3.5rem)] pt-[clamp(2rem,4vw,3.5rem)] lg:pb-0' data-reveal>
           <div className='rv relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:mx-0 lg:self-end'>
-            {/* soft signal shape behind the cutout */}
-            <div
-              aria-hidden='true'
-              className='absolute inset-x-[6%] bottom-0 top-[14%] rounded-t-[999px]'
-              style={{
-                background:
-                  'linear-gradient(180deg, oklch(0.9 0.12 122) 0%, oklch(0.86 0.1 128) 100%)',
-              }}
-            />
+            {/* the portrait stands in front of a module on its base slab, echoing the hero */}
+            <Plinth />
             <Image
               src='/media/suweb-cutout-1120.webp'
               alt='MD Suweb Reza'
@@ -50,7 +81,12 @@ export default function About() {
               handover. When a project needs more hands or a specialist skill, I bring in people
               I&apos;ve vetted, and I stay accountable for the result.
             </p>
-            <p className='rv mt-7 text-[0.95rem] leading-[1.7] text-paper-muted' style={v(2)}>
+            <p
+              className='rv mt-8 grid gap-x-5 gap-y-1 border-y border-paper-line py-4 text-[0.95rem] leading-[1.7] text-paper-muted sm:grid-cols-[4.5rem_minmax(0,1fr)]'
+              style={v(2)}
+            >
+              <span className='font-medium text-paper-fg'>Stack</span>
+              <span>
               {STACK.map((s, i) => (
                 <span key={s}>
                   {s}
@@ -61,6 +97,7 @@ export default function About() {
                   )}
                 </span>
               ))}
+              </span>
             </p>
             <p className='rv mt-6 flex flex-wrap gap-x-6' style={v(3)}>
               <a

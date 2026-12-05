@@ -4,6 +4,18 @@ import HeroModules from '../hero/HeroModules'
 
 const d = (i: number) => ({ '--i': i }) as CSSProperties
 
+function SeniorLine({ className = '' }: { className?: string }) {
+  return (
+    <p
+      className={`hero-in mt-4 max-w-[34rem] border-t border-ink-line pt-5 text-[0.95rem] leading-[1.65] text-ink-muted lg:mt-10 ${className}`}
+      style={d(3)}
+    >
+      Senior-led by MD Suweb Reza. One accountable engineer on every project, specialists brought
+      in when the work needs them.
+    </p>
+  )
+}
+
 export default function Hero() {
   return (
     <section
@@ -31,7 +43,7 @@ export default function Hero() {
         }}
       />
 
-      <div className='wrap grid-12 relative pt-[clamp(2.5rem,7vw,6rem)] pb-[clamp(2rem,5vw,4.5rem)]'>
+      <div className='wrap grid-12 relative pt-[clamp(1.75rem,6vw,6rem)] pb-[clamp(2rem,5vw,4.5rem)]'>
         <div className='relative z-10 lg:col-span-7 lg:pt-[clamp(1rem,4vw,4rem)]'>
           <p className='hero-in text-[0.95rem] font-medium text-ink-muted' style={d(0)}>
             White-label software studio <span aria-hidden='true' className='px-1.5 text-ink-muted'>·</span> AI-native
@@ -44,13 +56,13 @@ export default function Hero() {
             <span className='text-ink-muted'>Built under your name.</span>
           </h1>
           <p
-            className='hero-in measure mt-7 max-w-[40rem] text-[clamp(1.075rem,1rem+0.35vw,1.25rem)] leading-[1.6] text-ink-fg/85'
+            className='hero-in measure mt-6 max-w-[40rem] lg:mt-7 text-[clamp(1.075rem,1rem+0.35vw,1.25rem)] leading-[1.6] text-ink-fg/85'
             style={d(1)}
           >
             Agencies keep the client, the brand and the margin. LENK builds, ships and supports the
             app, portal or AI feature behind it, with a fixed quote within 24 hours of your brief.
           </p>
-          <div className='hero-in mt-9 flex flex-wrap items-center gap-x-6 gap-y-3' style={d(2)}>
+          <div className='hero-in mt-8 flex flex-wrap items-center gap-x-6 gap-y-3' style={d(2)}>
             <Link href='/#contact' className='btn btn-signal'>
               Send a brief
               <span className='btn-arrow' aria-hidden='true'>
@@ -61,18 +73,14 @@ export default function Hero() {
               See the work
             </Link>
           </div>
-          <p
-            className='hero-in mt-10 max-w-[34rem] border-t border-ink-line pt-5 text-[0.95rem] leading-[1.65] text-ink-muted'
-            style={d(3)}
-          >
-            Senior-led by MD Suweb Reza. One accountable engineer on every project, specialists
-            brought in when the work needs them.
-          </p>
+          <SeniorLine className='hidden lg:block' />
         </div>
 
-        <div className='relative -mx-[clamp(1.25rem,4vw,3.25rem)] mt-6 h-[min(92vw,400px)] sm:h-[440px] lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:mt-0 lg:h-auto lg:w-[54%]'>
+        {/* Below 1024px the modules sit straight under the buttons, inside the first screen. */}
+        <div className='relative -mx-[clamp(1.25rem,4vw,3.25rem)] mt-2 h-[min(74vw,290px)] sm:h-[400px] lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:mt-0 lg:h-auto lg:w-[54%]'>
           <HeroModules />
         </div>
+        <SeniorLine className='lg:hidden' />
       </div>
     </section>
   )

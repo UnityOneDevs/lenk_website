@@ -19,6 +19,12 @@ const PROMISES = [
   'NDA on request.',
 ]
 
+const RECAP = [
+  'You send the brief.',
+  'A fixed quote within 24 hours.',
+  'LENK builds, ships and supports it under your name.',
+]
+
 const v = (i: number) => ({ '--i': i }) as CSSProperties
 
 const fieldBase =
@@ -108,6 +114,7 @@ export default function Contact() {
       <div className='wrap pt-[clamp(5rem,10vw,9rem)] pb-[clamp(4rem,8vw,7rem)]'>
         <div className='grid-12 gap-y-12' data-reveal>
           <div className='lg:col-span-5'>
+            <div className='lg:sticky lg:top-28'>
             <h2 id='contact-title' className='h2 rv'>
               Send a brief. Get a fixed quote within{' '}
               <span className='num text-signal'>24</span> hours.
@@ -130,6 +137,15 @@ export default function Contact() {
               >
                 {EMAIL}
               </a>
+            </div>
+            <ol className='rv mt-10 hidden border-t border-ink-line lg:block' style={v(3)}>
+              {RECAP.map((r, i) => (
+                <li key={r} className='flex gap-4 border-b border-ink-line py-3.5 text-ink-fg/90'>
+                  <span className='num w-5 shrink-0 text-ink-muted'>{i + 1}</span>
+                  {r}
+                </li>
+              ))}
+            </ol>
             </div>
           </div>
 

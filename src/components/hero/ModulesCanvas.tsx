@@ -183,6 +183,8 @@ export default function ModulesCanvas({ reduced, active, compact, onReady }: Mod
       camera={{ fov: 26, near: 0.1, far: 60, position: [5.6, 4.3, 6.6] }}
       onCreated={({ gl }) => {
         gl.setClearColor(0x000000, 0)
+        // Production: skip shader log checks (Windows ANGLE prints harmless HLSL warnings).
+        gl.debug.checkShaderErrors = false
         gl.toneMapping = THREE.NeutralToneMapping
         gl.toneMappingExposure = 1.05
         onReady?.()

@@ -12,7 +12,7 @@ function pts(list: [number, number][]) {
   return list.map(([a, b]) => `${a.toFixed(2)},${b.toFixed(2)}`).join(' ')
 }
 
-export type IsoTone = 'porcelain' | 'porcelain-paper' | 'signal' | 'moss' | 'ghost'
+export type IsoTone = 'porcelain' | 'porcelain-paper' | 'signal' | 'signal-soft' | 'moss' | 'ghost'
 
 const TONES: Record<IsoTone, { top: string; left: string; right: string; stroke: string }> = {
   porcelain: {
@@ -32,6 +32,12 @@ const TONES: Record<IsoTone, { top: string; left: string; right: string; stroke:
     left: 'oklch(0.84 0.17 124)',
     right: 'oklch(0.74 0.16 127)',
     stroke: 'oklch(0.6 0.14 130)',
+  },
+  'signal-soft': {
+    top: 'oklch(0.94 0.1 122)',
+    left: 'oklch(0.89 0.11 124)',
+    right: 'oklch(0.83 0.11 127)',
+    stroke: 'oklch(0.78 0.1 128)',
   },
   moss: {
     top: 'oklch(0.62 0.13 135)',

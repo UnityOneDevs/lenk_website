@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { IsoBox } from '../iso/IsoBox'
 
 const MODES = [
   {
@@ -25,6 +26,27 @@ const AI = [
 
 const v = (i: number) => ({ '--i': i }) as CSSProperties
 
+const G = 30
+
+/** Build, audit, fix as three blocks: a new piece, an outline under review, a repaired piece. */
+function ModesGlyph() {
+  return (
+    <figure className='rv mt-12 hidden lg:block' style={v(2)} aria-hidden='true'>
+      <svg viewBox='-110 -78 220 120' className='h-auto w-full max-w-[300px] overflow-visible'>
+        <IsoBox x={-2.1} y={0} z={-0.5} w={1.0} h={0.8} d={1.0} scale={G} tone='porcelain-paper' />
+        <IsoBox x={-0.5} y={0} z={-0.5} w={1.0} h={0.8} d={1.0} scale={G} tone='ghost' dashed />
+        <IsoBox x={1.1} y={0} z={-0.5} w={1.0} h={0.55} d={1.0} scale={G} tone='porcelain-paper' />
+        <IsoBox x={1.1} y={0.59} z={-0.5} w={1.0} h={0.21} d={1.0} scale={G} tone='moss' />
+      </svg>
+      <figcaption className='mt-3 grid max-w-[300px] grid-cols-3 text-[0.85rem] font-medium text-paper-muted'>
+        <span>Build</span>
+        <span className='text-center'>Audit</span>
+        <span className='text-right'>Fix</span>
+      </figcaption>
+    </figure>
+  )
+}
+
 export default function Services() {
   return (
     <section id='services' aria-labelledby='services-title' className='world-paper'>
@@ -38,6 +60,7 @@ export default function Services() {
               <p className='rv mt-5 max-w-[26rem] text-paper-muted' style={v(1)}>
                 Three ways to work with LENK. Each one starts with your brief and a fixed quote.
               </p>
+              <ModesGlyph />
             </div>
           </div>
 

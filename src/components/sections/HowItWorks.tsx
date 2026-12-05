@@ -134,7 +134,7 @@ const STEPS = [
 export default function HowItWorks() {
   return (
     <section id='how' aria-labelledby='how-title' className='world-paper border-t border-paper-line'>
-      <div className='wrap pt-[clamp(4.5rem,9vw,8rem)] pb-[clamp(5rem,10vw,9rem)]'>
+      <div className='wrap pt-[clamp(4.5rem,9vw,8rem)] pb-[clamp(3rem,6vw,5.5rem)]'>
         <div className='grid-12' data-reveal>
           <h2 id='how-title' className='h2 rv lg:col-span-7'>
             How it works with your agency.

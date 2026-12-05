@@ -50,7 +50,7 @@ export default function MediaFrame({ domain, children, control }: MediaFrameProp
         onPointerMove={onMove}
         onPointerLeave={onLeave}
       >
-        <div className='flex h-10 items-center justify-between gap-3 border-b border-ink-line px-3.5'>
+        <div className='flex h-11 items-center justify-between gap-3 border-b border-ink-line px-3.5'>
           <span className='flex items-center gap-2 truncate text-[0.8rem] font-medium text-ink-muted'>
             <svg aria-hidden='true' viewBox='0 0 12 12' className='h-3 w-3 shrink-0 opacity-70'>
               <rect x='2.5' y='5.5' width='7' height='5' rx='1' fill='none' stroke='currentColor' />

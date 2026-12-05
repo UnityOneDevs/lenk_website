@@ -152,7 +152,7 @@ const RECEIPTS = [
   { figure: '272 → 7', text: 'database queries on an accounting screen.' },
   {
     figure: '0',
-    text: 'connection reuse found behind recurring payment-path errors, traced and fixed.',
+    text: 'reuse of database connections on a live payments path: the cause of recurring payment errors. Traced, fixed, payments restored.',
   },
   { figure: '840', text: 'automated tests passed before a release.' },
   { figure: '19', text: 'repositories moved onto one AWS release path in a day.' },
@@ -194,7 +194,7 @@ export default function Work() {
                   {p.media}
                 </div>
                 <article
-                  className={`lg:col-span-4 ${flip ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-9'}`}
+                  className={`lg:col-span-5 ${flip ? 'lg:order-1 lg:col-start-1 lg:pr-6' : 'lg:col-start-8 lg:pl-6'}`}
                   aria-labelledby={`p-${i}`}
                 >
                   <p className='rv text-[0.95rem] text-ink-muted' style={v(1)}>
@@ -211,20 +211,20 @@ export default function Work() {
                   >
                     {p.name}
                   </h3>
-                  <dl className='rv mt-6 space-y-4 text-[1rem] leading-[1.65]' style={v(2)}>
+                  <dl className='rv mt-6 space-y-5 text-[1.0625rem] leading-[1.7]' style={v(2)}>
                     <div>
-                      <dt className='text-[0.85rem] font-semibold text-ink-muted'>Objective</dt>
-                      <dd className='mt-0.5 text-ink-fg'>{p.objective}</dd>
+                      <dt className='text-[0.9375rem] font-medium text-ink-fg/70'>Objective</dt>
+                      <dd className='mt-1 text-ink-fg'>{p.objective}</dd>
                     </div>
                     {p.hard && (
                       <div>
-                        <dt className='text-[0.85rem] font-semibold text-ink-muted'>What was hard</dt>
-                        <dd className='mt-0.5 text-ink-fg'>{p.hard}</dd>
+                        <dt className='text-[0.9375rem] font-medium text-ink-fg/70'>What was hard</dt>
+                        <dd className='mt-1 text-ink-fg'>{p.hard}</dd>
                       </div>
                     )}
                     <div>
-                      <dt className='text-[0.85rem] font-semibold text-ink-muted'>What shipped</dt>
-                      <dd className='mt-0.5 space-y-2 text-ink-fg/90'>
+                      <dt className='text-[0.9375rem] font-medium text-ink-fg/70'>What shipped</dt>
+                      <dd className='mt-1 space-y-2 text-ink-fg/90'>
                         {p.shipped.map((s) => (
                           <p key={s}>{s}</p>
                         ))}

@@ -65,7 +65,7 @@ export default function AutoVideo({ name, domain, label }: AutoVideoProps) {
         <button
           type='button'
           onClick={() => setPaused((p) => !p)}
-          className='-mr-2 inline-flex min-h-10 items-center gap-1.5 rounded-md px-2 text-[0.8rem] font-medium text-ink-muted transition-colors hover:text-ink-fg'
+          className='-mr-2.5 -my-0.5 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-2 text-[0.8rem] font-medium text-ink-muted transition-colors hover:text-ink-fg'
           aria-label={paused ? `Play the ${domain} recording` : `Pause the ${domain} recording`}
         >
           <svg aria-hidden='true' viewBox='0 0 12 12' className='h-3 w-3'>
