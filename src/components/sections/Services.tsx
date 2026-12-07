@@ -22,6 +22,14 @@ const AI = [
   { text: "Document reading that shows where every value came from, and flags what doesn't match.", ref: 'Freight demo' },
   { text: 'Matching and search that explain their choices.', ref: 'Hashtora' },
   { text: 'Human approval before anything is published.', ref: 'Attlas News, HiringTree' },
+  {
+    text: "Safety checks before a prescription is sent: the patient's medicines, conditions, kidney function, allergies and DNA results.",
+    ref: 'Bluu Health, US',
+  },
+  {
+    text: 'Publishing automation with speech and text pipelines, billing and CMS integrations.',
+    ref: 'California company',
+  },
 ]
 
 const v = (i: number) => ({ '--i': i }) as CSSProperties
@@ -104,6 +112,10 @@ export default function Services() {
               </h3>
               <p className='rv mt-4 max-w-[28rem] text-lg text-paper-fg/85' style={v(1)}>
                 AI features with guardrails your client can defend.
+              </p>
+              <p className='rv mt-3 max-w-[28rem] text-paper-muted' style={v(2)}>
+                Already running in production for companies in the US and the Gulf: healthcare,
+                media, hiring and publishing.
               </p>
             </div>
             <ul className='lg:col-span-7'>

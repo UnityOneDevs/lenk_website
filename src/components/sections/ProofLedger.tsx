@@ -28,6 +28,15 @@ const ENTRIES: Entry[] = [
   {
     claim: (
       <>
+        AI in production in the <N>US</N>
+      </>
+    ),
+    context: 'Bluu Health, a US telehealth platform, and AI publishing automation for a California company.',
+    note: 'Prescription safety checks, an AI assistant, speech and text pipelines',
+  },
+  {
+    claim: (
+      <>
         <N>38</N> days
       </>
     ),

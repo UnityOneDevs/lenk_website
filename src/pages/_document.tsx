@@ -1,7 +1,7 @@
 import { Html, Head, Main, NextScript } from 'next/document'
 
 const DESCRIPTION =
-  "LENK builds, ships and supports apps, portals and AI features under your agency's name. Fixed quote within 24 hours of a brief. Senior-led by MD Suweb Reza."
+  "LENK builds, ships and supports apps, portals and AI features under your agency's name, with AI software already in production in the US and the Gulf. Fixed quote within 24 hours of a brief."
 const TITLE = 'LENK · White-label software studio for agencies'
 
 export default function Document() {
@@ -30,7 +30,10 @@ export default function Document() {
         <meta name='twitter:image' content='https://lenksolutions.com/og.jpg' />
         <link rel='canonical' href='https://lenksolutions.com/' />
         <meta name='theme-color' content='#091712' />
-        <link rel='icon' href='/favicon.ico' sizes='any' />
+        <link rel='icon' href='/favicon.ico' sizes='48x48' />
+        <link rel='icon' href='/favicon.svg' type='image/svg+xml' />
+        <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
+        <link rel='manifest' href='/site.webmanifest' />
         <script
           type='text/javascript'
           id='hs-script-loader'

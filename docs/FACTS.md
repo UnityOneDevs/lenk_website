@@ -28,3 +28,7 @@ Source of truth: Suweb's facts file, his git-counted ship log, and his live port
 - LinkedIn company page: linkedin.com/company/lenksolutions
 - Portfolio: suweb-mu.vercel.app
 - Based in Bengaluru, India; works Gulf hours. Never imply an office in the UAE or Saudi Arabia.
+
+## US AI work (added 7 Dec 2026)
+- Bluu Health is US telehealth (see Projects).
+- AI publishing automation for a California company (EditorAIpro, Jun 2025 to Feb 2026, Suweb as AI & full-stack engineer): AWS Lambda with S3 and Stripe billing, CMS integrations, multilingual speech and text pipelines. Site copy leaves the company unnamed ("a California company").
